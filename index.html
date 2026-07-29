@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="器物绘图档案">
+<meta name="theme-color" content="#f8b4d9">
+<link rel="apple-touch-icon" sizes="180x180" href="app-icon.png">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEUUlEQVR4nO3cQW6cMBiGYVr1LD1jNll10+P0PLlGD5AumkhJNMNgMMb+/DzbVoNRXv3jAOHb698/rwuE+H71AqAmQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE+XH1QsYxfPTy9VLWH79/nn1ErpnQhNF0EQRNFEETRRBE+Xb698/r1cvAmpx2e7NvctyvV4qG229rdhyEMWEPsmWGzGzT9MzCLqi0ruJH/+/uOsQdAU1bou/f4awj7GHXo4FWfsZjy2f18NzJb0yoXc6MyrTej8TeodWE9IkLmdCFyqJbG3Cbv2c56cXk7qAO4UFzroU5xJfPYLe6FF0NYJrcYx09tAbtArt0efYUz8m6AdaT01RHyPoFVdtAUS9n6B3Ons/a7+8j6DvWJuCrWKrcdlvNoIu1HpymtRlBH3DKNNvlHW2JOgvethqlBxX1J8JeqOrv/qvPv4oBP3BqNNu1HWfQdAb9DIde1lHzwRNFEG/GeW1APfWY9vxn6CJIuglZ7qlnMcRgl7R23bjXa/r6oGgiTJ90Glf02nnU2r6oO/p/Wu99/VdRdBEETRRpg46db+Zel5bTB30mt6j6H19V/HmpBW9ve5WxI8JeqOr4hZxGUHf8Ov3z9WQbv1bizcn3Tqm4D8T9B3vgZa8VLGVHrY/vZr23Xalj4v2MAlL1zZj+Cb0Rh/jMI37Jegdzpjiwq1D0BWJ8npurBBF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNl2qB7fpC/hIf7P5vm8dGvP/gZfuAznvO0E5pM0wT9dTqNtrUoNeN0XpaJgmYOU/7V95bpPMJESzmPmqYMelnKthw9RTHquluZNuh3R/fSZ0TT45pGMc1lu7Ok/3I5Gr8UEmX6LceybLvb1sMk3rKembcby2LLsdlaKDVjnz3IowS94vnpZVNgrSPs4duiV/bQS85UTDmPIwRNFEG/GeVxUr8MrhM0UQS9QS9Tupd19EzQH4z6tT3qus8g6I2uno5XH38Ugv6i1Q2UEmvHNZ0/E/QNo0QyyjpbEnSh1lPaVqOMoO/oYethq1FO0DudHbXJvI+gVzyagmdF9+hzTef7BP1A66jFfIygN2gVtZiP8xcrBc56bYDXEdQj6EK1XiPgdQTnEPQOLa9AiLmMPfQOrSITczkT+qAzprWQ9zOhD6odn5iPMaErOjKthVyHoE/iUtw1BE0Ue2iiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoo/wBklHkUvMrsTQAAAABJRU5ErkJggg==">
+<title>器物绘图档案</title>
+<!-- 简笔画风格图标：陶罐简笔画 + 纯色淡黄底 -->
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEUUlEQVR4nO3cQW6cMBiGYVr1LD1jNll10+P0PLlGD5AumkhJNMNgMMb+/DzbVoNRXv3jAOHb698/rwuE+H71AqAmQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE+XH1QsYxfPTy9VLWH79/nn1ErpnQhNF0EQRNFEETRRBE+Xb698/r1cvAmpx2e7NvctyvV4qG229rdhyEMWEPsmWGzGzT9MzCLqi0ruJH/+/uOsQdAU1bou/f4awj7GHXo4FWfsZjy2f18NzJb0yoXc6MyrTej8TeodWE9IkLmdCFyqJbG3Cbv2c56cXk7qAO4UFzroU5xJfPYLe6FF0NYJrcYx09tAbtArt0efYUz8m6AdaT01RHyPoFVdtAUS9n6B3Ons/a7+8j6DvWJuCrWKrcdlvNoIu1HpymtRlBH3DKNNvlHW2JOgvethqlBxX1J8JeqOrv/qvPv4oBP3BqNNu1HWfQdAb9DIde1lHzwRNFEG/GeW1APfWY9vxn6CJIuglZ7qlnMcRgl7R23bjXa/r6oGgiTJ90Glf02nnU2r6oO/p/Wu99/VdRdBEETRRpg46db+Zel5bTB30mt6j6H19V/HmpBW9ve5WxI8JeqOr4hZxGUHf8Ov3z9WQbv1bizcn3Tqm4D8T9B3vgZa8VLGVHrY/vZr23Xalj4v2MAlL1zZj+Cb0Rh/jMI37Jegdzpjiwq1D0BWJ8npurBBF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNl2qB7fpC/hIf7P5vm8dGvP/gZfuAznvO0E5pM0wT9dTqNtrUoNeN0XpaJgmYOU/7V95bpPMJESzmPmqYMelnKthw9RTHquluZNuh3R/fSZ0TT45pGMc1lu7Ok/3I5Gr8UEmX6LceybLvb1sMk3rKembcby2LLsdlaKDVjnz3IowS94vnpZVNgrSPs4duiV/bQS85UTDmPIwRNFEG/GeVxUr8MrhM0UQS9QS9Tupd19EzQH4z6tT3qus8g6I2uno5XH38Ugv6i1Q2UEmvHNZ0/E/QNo0QyyjpbEnSh1lPaVqOMoO/oYethq1FO0DudHbXJvI+gVzyagmdF9+hzTef7BP1A66jFfIygN2gVtZiP8xcrBc56bYDXEdQj6EK1XiPgdQTnEPQOLa9AiLmMPfQOrSITczkT+qAzprWQ9zOhD6odn5iPMaErOjKthVyHoE/iUtw1BE0Ue2iiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoo/wBklHkUvMrsTQAAAABJRU5ErkJggg==">
+<style>
+/* ==================== 马卡龙设计变量 ==================== */
+:root {
+  --grad-main: linear-gradient(135deg, #FFD6E0 0%, #C7CEEA 50%, #B5EAD7 100%);
+  --grad-pink: linear-gradient(135deg, #FFD6E0 0%, #FFB6C1 100%);
+  --grad-blue: linear-gradient(135deg, #C7CEEA 0%, #A8C8E8 100%);
+  --grad-green: linear-gradient(135deg, #B5EAD7 0%, #98D8C8 100%);
+  --grad-yellow: linear-gradient(135deg, #FFEAA7 0%, #FDDCB5 100%);
+  --grad-purple: linear-gradient(135deg, #D4C5F9 0%, #C3A0E8 100%);
+  --bg: #fdfbf7;
+  --bg-elevated: #ffffff;
+  --bg-soft: #f9f5f0;
+  --text: #5a4a6a;
+  --text-sub: #8a7a9a;
+  --text-muted: #b5a8c5;
+  --border: #f0ebe5;
+  --border-strong: #e0d8e8;
+  --primary: #d4a5e8;
+  --primary-light: #e8c5f5;
+  --primary-soft: #faf5fe;
+  --pink: #f8a5c2;
+  --pink-soft: #fce8f0;
+  --blue: #a8c8e8;
+  --blue-soft: #eaf2fb;
+  --green: #98d8c8;
+  --green-soft: #e8f8f3;
+  --yellow: #fddcb5;
+  --yellow-soft: #fef6e8;
+  --red: #f0a0a0;
+  --red-soft: #fce8e8;
+  --shadow-sm: 0 2px 8px rgba(180,160,200,0.08);
+  --shadow-md: 0 6px 20px rgba(180,160,200,0.10);
+  --shadow-lg: 0 12px 40px rgba(180,160,200,0.15);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { font-size:16px; -webkit-text-size-adjust:100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height:1.5;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button { font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+input, textarea, select { font-family:inherit; font-size:inherit; color:inherit; }
+input:focus, textarea:focus { outline:none; }
+img { display:block; max-width:100%; }
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-thumb { background:var(--border-strong); border-radius:3px; }
+::-webkit-scrollbar-track { background:transparent; }
+
+/* ==================== 顶部导航栏 ==================== */
+.topbar {
+  position:sticky; top:0; z-index:100;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  padding: calc(12px + var(--safe-top)) 16px 12px;
+}
+.topbar-inner {
+  max-width:1100px; margin:0 auto;
+  display:flex; align-items:center; gap:12px;
+}
+.logo {
+  width:42px; height:42px; border-radius:14px;
+  background: #FFF3B0;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  box-shadow: 0 4px 14px rgba(255,220,120,0.4);
+}
+.logo svg { width:26px; height:26px; }
+.topbar-title {
+  font-size:17px; font-weight:700; letter-spacing:-0.3px;
+  flex:1; min-width:0;
+  color: var(--text);
+}
+.topbar-title .sub { font-size:11px; font-weight:500; color:var(--text-sub); display:block; margin-top:-1px; }
+
+/* 连接状态指示器 */
+.conn-status {
+  display:flex; align-items:center; gap:6px;
+  padding:6px 12px; border-radius:20px;
+  font-size:12px; font-weight:600;
+  white-space:nowrap;
+  transition: all 0.3s;
+}
+.conn-status.connected { background: var(--green-soft); color: #3a8a72; }
+.conn-status.disconnected { background: #f3f0f5; color: var(--text-muted); }
+.conn-status.syncing { background: var(--yellow-soft); color: #9a7a3a; }
+.conn-status.error { background: var(--red-soft); color: #b05a5a; }
+.conn-dot {
+  width:8px; height:8px; border-radius:50%;
+  position:relative; flex-shrink:0;
+}
+.conn-status.connected .conn-dot { background: #6cc4a8; }
+.conn-status.connected .conn-dot::after {
+  content:''; position:absolute; inset:-3px; border-radius:50%;
+  background:#6cc4a8; opacity:0.3; animation: pulse 2s infinite;
+}
+.conn-status.disconnected .conn-dot { background: var(--text-muted); }
+.conn-status.syncing .conn-dot { background: var(--yellow); animation: blink 0.8s infinite; }
+.conn-status.error .conn-dot { background: var(--red); }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:0.3;} 50%{transform:scale(1.6);opacity:0;} }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+/* ==================== 主容器 ==================== */
+.container {
+  max-width:1100px; margin:0 auto;
+  padding: 16px 16px calc(80px + var(--safe-bottom));
+}
+
+/* ==================== 项目切换栏 ==================== */
+.projects-bar {
+  display:flex; gap:8px; overflow-x:auto; padding:4px 0 12px;
+  scrollbar-width:none; -ms-overflow-style:none;
+}
+.projects-bar::-webkit-scrollbar { display:none; }
+.project-chip {
+  padding:9px 16px; border-radius:22px;
+  font-size:13px; font-weight:600;
+  background: var(--bg-elevated);
+  border:1px solid var(--border);
+  white-space:nowrap;
+  transition: all 0.2s;
+  display:flex; align-items:center; gap:6px;
+  color: var(--text-sub);
+}
+.project-chip:active { transform:scale(0.96); }
+.project-chip.active {
+  background: var(--grad-pink);
+  color: #8a4a6a;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(248,165,194,0.3);
+}
+.project-chip .count {
+  font-size:11px; padding:1px 7px; border-radius:10px;
+  background: rgba(0,0,0,0.06);
+}
+.project-chip.active .count { background: rgba(255,255,255,0.5); }
+.project-chip.add { border-style:dashed; color:var(--text-muted); border-color: var(--border-strong); }
+/* 活跃项目 chip 内的管理按钮 */
+.project-chip .chip-manage {
+  width:20px; height:20px; border-radius:50%;
+  background: rgba(255,255,255,0.5);
+  display:flex; align-items:center; justify-content:center;
+  margin-left:2px; flex-shrink:0;
+  transition: background 0.15s;
+}
+.project-chip .chip-manage:active { background: rgba(255,255,255,0.8); }
+.project-chip .chip-manage svg { width:12px; height:12px; }
+
+/* ==================== 图纸统计条 ==================== */
+.summary-bar {
+  display:flex; gap:10px; margin-bottom:16px;
+}
+.summary-card {
+  flex:1; background:var(--bg-elevated);
+  border-radius:var(--radius-md);
+  padding:14px;
+  box-shadow: var(--shadow-sm);
+  border:1px solid var(--border);
+  position:relative; overflow:hidden;
+  display:flex; align-items:center; gap:10px;
+}
+.summary-card .emoji {
+  width:40px; height:40px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; flex-shrink:0;
+}
+.summary-card .info .num {
+  font-size:22px; font-weight:800; letter-spacing:-0.5px;
+  color: var(--text);
+  line-height:1;
+}
+.summary-card .info .label { font-size:11px; color:var(--text-sub); margin-top:3px; }
+
+/* ==================== 图纸工具栏 ==================== */
+.drawings-toolbar {
+  display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; align-items:center;
+}
+.filter-select {
+  padding:9px 14px; border-radius:14px;
+  border:1.5px solid var(--border);
+  background:var(--bg-elevated);
+  font-size:13px; font-weight:600;
+  color:var(--text);
+  cursor:pointer;
+  appearance:none; -webkit-appearance:none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a7a9a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position: right 12px center;
+  padding-right:34px;
+}
+.upload-btn {
+  margin-left:auto;
+  padding:9px 16px; border-radius:14px;
+  background: var(--grad-pink);
+  color: #8a4a6a; font-size:13px; font-weight:700;
+  display:flex; align-items:center; gap:6px;
+  box-shadow: 0 4px 14px rgba(248,165,194,0.3);
+  transition: transform 0.1s;
+}
+.upload-btn:active { transform:scale(0.95); }
+.upload-btn svg { width:16px; height:16px; }
+
+/* ==================== 图纸网格 ==================== */
+.drawings-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap:12px;
+}
+.drawing-card {
+  background:var(--bg-elevated);
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  box-shadow: var(--shadow-sm);
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition: all 0.2s;
+  position:relative;
+}
+.drawing-card:active { transform:scale(0.97); }
+.drawing-card .img-wrap {
+  aspect-ratio: 1/1;
+  background: var(--bg-soft);
+  overflow:hidden;
+  position:relative;
+}
+.drawing-card .img-wrap img { width:100%; height:100%; object-fit:cover; }
+.drawing-card .img-wrap .placeholder {
+  width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+  font-size:36px; opacity:0.35;
+}
+.drawing-card .type-tag {
+  position:absolute; top:8px; left:8px;
+  padding:3px 10px; border-radius:10px;
+  font-size:10px; font-weight:700;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+}
+.drawing-card .type-tag.陶器 { color: #c87a5a; }
+.drawing-card .type-tag.石器 { color: #8a7a6a; }
+.drawing-card .type-tag.青铜器 { color: #9a7a3a; }
+.drawing-card .type-tag.骨角器 { color: #c8a878; }
+.drawing-card .type-tag.铁器 { color: #6a6a7a; }
+.drawing-card .type-tag.玉器 { color: #5a9a8a; }
+.drawing-card .type-tag.其他 { color: #8a7a9a; }
+.drawing-card .info { padding:10px 12px; }
+.drawing-card .name {
+  font-size:13px; font-weight:600;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  color: var(--text);
+}
+.drawing-card .sub {
+  font-size:11px; color:var(--text-sub); margin-top:2px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.drawing-card .del-btn {
+  position:absolute; top:6px; right:6px;
+  width:26px; height:26px; border-radius:50%;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(8px);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; transition: opacity 0.2s;
+}
+.drawing-card:hover .del-btn { opacity:1; }
+.drawing-card .del-btn svg { width:14px; height:14px; color: var(--red); }
+
+/* ==================== 类型分布条 ==================== */
+.type-distribution {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding:14px 16px;
+  margin-bottom:16px;
+  box-shadow: var(--shadow-sm);
+  border:1px solid var(--border);
+}
+.type-distribution .title {
+  font-size:12px; font-weight:700; color:var(--text-sub); margin-bottom:10px;
+}
+.type-bars { display:flex; flex-direction:column; gap:7px; }
+.type-bar { display:flex; align-items:center; gap:8px; }
+.type-bar .name { font-size:12px; font-weight:600; width:52px; flex-shrink:0; color:var(--text); }
+.type-bar .track {
+  flex:1; height:8px; border-radius:4px;
+  background: var(--bg-soft); overflow:hidden;
+}
+.type-bar .fill {
+  height:100%; border-radius:4px;
+  transition: width 0.4s;
+}
+.type-bar .count { font-size:11px; font-weight:700; color:var(--text-sub); width:20px; text-align:right; }
+
+/* ==================== 弹层 ==================== */
+.modal-overlay {
+  position:fixed; inset:0; z-index:200;
+  background: rgba(90,74,106,0.4);
+  backdrop-filter: blur(6px);
+  display:none; align-items:center; justify-content:center;
+  padding:20px;
+  animation: fadeIn 0.2s;
+}
+.modal-overlay.show { display:flex; }
+.modal-content {
+  background:var(--bg-elevated);
+  border-radius:var(--radius-xl);
+  max-width:560px; width:100%; max-height:90vh;
+  overflow-y:auto;
+  animation: slideUp 0.3s;
+  box-shadow: var(--shadow-lg);
+}
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+@keyframes slideUp { from{transform:translateY(30px); opacity:0;} to{transform:translateY(0); opacity:1;} }
+
+/* 详情弹层图片包裹 + 更换按钮 */
+.modal-img-wrap {
+  position:relative;
+  background: var(--bg-soft);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  overflow:hidden;
+}
+.modal-img-wrap .modal-img {
+  width:100%; max-height:50vh; object-fit:contain;
+  display:block;
+}
+.replace-img-btn {
+  position:absolute; bottom:12px; right:12px;
+  padding:8px 14px; border-radius:18px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  color: var(--text); font-size:12px; font-weight:700;
+  display:flex; align-items:center; gap:5px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  transition: transform 0.1s, background 0.15s;
+}
+.replace-img-btn:active { transform:scale(0.94); }
+.replace-img-btn:hover { background: rgba(255,255,255,1); }
+.replace-img-btn svg { width:15px; height:15px; }
+.modal-body { padding:20px; }
+.modal-body h3 { font-size:18px; margin-bottom:14px; color:var(--text); }
+.modal-body .field { margin-bottom:12px; }
+.modal-body .field label {
+  font-size:12px; font-weight:600; color:var(--text-sub);
+  display:block; margin-bottom:4px;
+}
+.modal-body .field input,
+.modal-body .field textarea,
+.modal-body .field select {
+  width:100%; padding:10px 14px; border-radius:12px;
+  border:1.5px solid var(--border); background:var(--bg-soft);
+  font-size:14px; color:var(--text);
+}
+.modal-body .field input:focus,
+.modal-body .field textarea:focus,
+.modal-body .field select:focus { border-color: var(--primary); }
+.modal-actions {
+  display:flex; gap:10px; padding:0 20px 20px;
+}
+.modal-actions button {
+  flex:1; padding:12px; border-radius:14px;
+  font-size:14px; font-weight:600;
+}
+.modal-actions .cancel { background:var(--bg-soft); color:var(--text-sub); border:1px solid var(--border); }
+.modal-actions .save { background: var(--grad-pink); color: #8a4a6a; }
+
+/* ==================== 底部操作栏 ==================== */
+.bottom-bar {
+  position:fixed; bottom:0; left:0; right:0; z-index:90;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-top:1px solid var(--border);
+  padding: 10px 16px calc(10px + var(--safe-bottom));
+}
+.bottom-bar-inner {
+  max-width:1100px; margin:0 auto;
+  display:flex; gap:8px;
+}
+.bottom-btn {
+  flex:1; padding:10px; border-radius:14px;
+  font-size:12px; font-weight:600; color:var(--text-sub);
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  transition: all 0.15s;
+}
+.bottom-btn:active { background: var(--bg-soft); transform:scale(0.96); }
+.bottom-btn svg { width:20px; height:20px; }
+
+/* ==================== 设置弹层 ==================== */
+.settings-field { margin-bottom:16px; }
+.settings-field label {
+  font-size:13px; font-weight:600; display:block; margin-bottom:6px; color:var(--text);
+}
+.settings-field input {
+  width:100%; padding:10px 14px; border-radius:12px;
+  border:1.5px solid var(--border); background:var(--bg-soft);
+  font-size:13px; font-family:monospace; color:var(--text);
+}
+.settings-field .hint { font-size:11px; color:var(--text-muted); margin-top:4px; line-height:1.5; }
+.settings-field .hint a { color: var(--pink); }
+
+/* ==================== Toast ==================== */
+.toast {
+  position:fixed; bottom: calc(80px + var(--safe-bottom)); left:50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(90,74,106,0.95);
+  color:white; padding:10px 22px; border-radius:24px;
+  font-size:13px; font-weight:500;
+  z-index:300; opacity:0; pointer-events:none;
+  transition: all 0.3s;
+  white-space:nowrap;
+  box-shadow: var(--shadow-lg);
+}
+.toast.show { opacity:1; transform: translateX(-50%) translateY(0); }
+
+/* ==================== 图片查看器 ==================== */
+.viewer {
+  position:fixed; inset:0; z-index:250;
+  background: rgba(90,74,106,0.95);
+  display:none; align-items:center; justify-content:center;
+  padding: 20px;
+  overflow:hidden;
+  touch-action:none;
+}
+.viewer.show { display:flex; }
+.viewer .img-stage {
+  width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+.viewer img {
+  max-width:100%; max-height:100%; object-fit:contain; border-radius:8px;
+  transform-origin: center center;
+  transition: transform 0.15s ease-out;
+  user-select:none; -webkit-user-drag:none; pointer-events:none;
+  will-change: transform;
+}
+.viewer img.dragging { transition: none; }
+.viewer .close {
+  position:absolute; top: calc(16px + var(--safe-top)); right:16px;
+  width:40px; height:40px; border-radius:50%;
+  background: rgba(255,255,255,0.2);
+  display:flex; align-items:center; justify-content:center;
+  color:white; z-index:10;
+}
+.viewer .close svg { width:22px; height:22px; }
+
+/* 缩放控制条 */
+.viewer .zoom-bar {
+  position:absolute; bottom: calc(24px + var(--safe-bottom)); left:50%;
+  transform: translateX(-50%);
+  display:flex; align-items:center; gap:4px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius:22px;
+  padding:6px;
+  z-index:10;
+}
+.viewer .zoom-btn {
+  width:38px; height:38px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color:white;
+  transition: background 0.15s;
+}
+.viewer .zoom-btn:active { background: rgba(255,255,255,0.25); }
+.viewer .zoom-btn svg { width:20px; height:20px; }
+.viewer .zoom-level {
+  font-size:13px; font-weight:700; color:white;
+  min-width:48px; text-align:center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 空状态 ==================== */
+.empty-state {
+  text-align:center; padding:60px 20px;
+  color: var(--text-muted);
+}
+.empty-state .emoji { font-size:56px; margin-bottom:14px; opacity:0.4; }
+.empty-state .title { font-size:15px; font-weight:600; margin-bottom:4px; color:var(--text-sub); }
+.empty-state .desc { font-size:13px; }
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 400px) {
+  .drawings-grid { grid-template-columns: repeat(2,1fr); gap:10px; }
+  .topbar-title { font-size:15px; }
+  .summary-card .info .num { font-size:18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== 顶部导航栏 ==================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo">
+      <!-- 陶罐简笔画 -->
+      <svg viewBox="0 0 100 100" fill="none" stroke="#7C6B8A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M38 32 L38 28 Q38 25 41 25 L59 25 Q62 25 62 28 L62 32"/>
+        <path d="M36 32 Q36 33 34 36 Q28 44 30 56 Q32 68 50 70 Q68 68 70 56 Q72 44 66 36 Q64 33 64 32"/>
+        <path d="M40 40 Q50 42 60 40"/>
+        <path d="M34 54 Q50 58 66 54"/>
+      </svg>
+    </div>
+    <div class="topbar-title">
+      器物绘图档案
+      <span class="sub" id="currentProjectName">默认项目</span>
+    </div>
+    <div class="conn-status connected" id="connStatus">
+      <span class="conn-dot"></span>
+      <span id="connText">本地已保存</span>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== 主容器 ==================== -->
+<div class="container">
+
+  <!-- 项目切换栏 -->
+  <div class="projects-bar" id="projectsBar"></div>
+
+  <!-- 图纸统计 -->
+  <div class="summary-bar">
+    <div class="summary-card">
+      <div class="emoji" style="background: var(--pink-soft);">🎨</div>
+      <div class="info">
+        <div class="num" id="statDrawings">0</div>
+        <div class="label">器物图纸</div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="emoji" style="background: var(--blue-soft);">📂</div>
+      <div class="info">
+        <div class="num" id="statProjects">0</div>
+        <div class="label">项目数量</div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="emoji" style="background: var(--green-soft);">🏺</div>
+      <div class="info">
+        <div class="num" id="statTypes">0</div>
+        <div class="label">器物类型</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 类型分布 -->
+  <div class="type-distribution" id="typeDistribution">
+    <div class="title">器物类型分布</div>
+    <div class="type-bars" id="typeBars"></div>
+  </div>
+
+  <!-- 图纸工具栏 -->
+  <div class="drawings-toolbar">
+    <select class="filter-select" id="typeFilter">
+      <option value="">全部类型</option>
+      <option value="陶器">🏺 陶器</option>
+      <option value="石器">🪨 石器</option>
+      <option value="青铜器">🔔 青铜器</option>
+      <option value="骨角器">🦴 骨角器</option>
+      <option value="铁器">⚔️ 铁器</option>
+      <option value="玉器">💎 玉器</option>
+      <option value="其他">📦 其他</option>
+    </select>
+    <button class="upload-btn" id="uploadBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      上传图纸
+    </button>
+  </div>
+  <input type="file" id="fileInput" accept="image/*" multiple style="display:none">
+
+  <!-- 图纸网格 -->
+  <div class="drawings-grid" id="drawingsGrid"></div>
+  <div class="empty-state" id="drawingsEmpty" style="display:none">
+    <div class="emoji">🎨</div>
+    <div class="title">还没有图纸</div>
+    <div class="desc">点击「上传图纸」添加你的器物绘图</div>
+  </div>
+
+</div>
+
+<!-- ==================== 底部操作栏 ==================== -->
+<div class="bottom-bar">
+  <div class="bottom-bar-inner">
+    <button class="bottom-btn" id="settingsBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      备份管理
+    </button>
+    <button class="bottom-btn" id="exportBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      导出当前项目
+    </button>
+  </div>
+</div>
+
+<!-- ==================== 数据管理弹层（云端同步） ==================== -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal-content" style="max-width:480px;">
+    <div class="modal-body">
+      <h3>💾 数据备份与同步</h3>
+      <p style="font-size:13px;color:var(--text-sub);margin-bottom:6px;line-height:1.6;">
+        数据存在浏览器本地，切换设备或清理缓存会丢失。<br>
+        请定期备份到手机/微信，换设备时导入即可恢复。
+      </p>
+      <div id="lastBackupInfo" style="font-size:12px;color:var(--text-muted);margin-bottom:14px;padding:8px 12px;background:var(--bg-soft);border-radius:10px;">
+        尚未备份
+      </div>
+      <div style="display:flex; gap:10px; margin-bottom:10px;">
+        <button id="exportFullWithImagesBtn" style="flex:1; padding:14px; border-radius:14px; background:var(--grad-yellow); color:#8a6a3a; font-size:13px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:4px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          完整备份（含图片）
+        </button>
+        <button id="importFullBtn" style="flex:1; padding:14px; border-radius:14px; background:var(--grad-green); color:#3a7a6a; font-size:13px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:4px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          导入备份恢复
+        </button>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button id="exportFullBtn" style="flex:1; padding:12px; border-radius:14px; background:var(--bg-soft); color:var(--text-sub); font-size:12px; font-weight:600; border:1px solid var(--border);">
+          📋 导出元数据（不含图）
+        </button>
+        <button id="importBtn" style="flex:1; padding:12px; border-radius:14px; background:var(--bg-soft); color:var(--text-sub); font-size:12px; font-weight:600; border:1px solid var(--border);">
+          📥 导入元数据
+        </button>
+      </div>
+      <input type="file" id="importFileInput" accept=".json" style="display:none">
+      <input type="file" id="importFullFileInput" accept=".json" style="display:none">
+      <div style="margin-top:12px; padding:12px; background:var(--bg-soft); border-radius:12px; font-size:12px; color:var(--text-sub); line-height:1.6;">
+        <strong>💡 使用建议</strong><br>
+        • <span style="color:#b05a5a;">每次录入完新数据后，点「完整备份」导出</span><br>
+        • 备份文件发到微信「文件传输助手」存着<br>
+        • 换设备/链接后，用「导入备份恢复」一键恢复全部数据<br>
+        • 完整备份包含图片，文件较大但数据最全
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeModal('settingsModal')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 图纸详情弹层 ==================== -->
+<div class="modal-overlay" id="drawingModal">
+  <div class="modal-content">
+    <div class="modal-img-wrap">
+      <img class="modal-img" id="modalImg" src="">
+      <button class="replace-img-btn" id="replaceImgBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        更换照片
+      </button>
+    </div>
+    <input type="file" id="replaceFileInput" accept="image/*" style="display:none">
+    <div class="modal-body">
+      <h3>器物详情</h3>
+      <div class="field">
+        <label>器物名称</label>
+        <input type="text" id="objName" placeholder="如：折沿陶罐">
+      </div>
+      <div class="field">
+        <label>器物类型</label>
+        <select id="objType">
+          <option value="陶器">🏺 陶器</option>
+          <option value="石器">🪨 石器</option>
+          <option value="青铜器">🔔 青铜器</option>
+          <option value="骨角器">🦴 骨角器</option>
+          <option value="铁器">⚔️ 铁器</option>
+          <option value="玉器">💎 玉器</option>
+          <option value="其他">📦 其他</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>器物编号</label>
+        <input type="text" id="objCode" placeholder="如：M3:12">
+      </div>
+      <div class="field">
+        <label>出土遗址/探方</label>
+        <input type="text" id="objSite" placeholder="如：XX遗址 T0201">
+      </div>
+      <div class="field">
+        <label>年代</label>
+        <input type="text" id="objEra" placeholder="如：商代晚期">
+      </div>
+      <div class="field">
+        <label>比例尺</label>
+        <input type="text" id="objScale" placeholder="如：1:2">
+      </div>
+      <div class="field">
+        <label>备注</label>
+        <textarea id="objNote" rows="3" placeholder="绘图注意事项、器物特征描述..."></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeModal('drawingModal')">关闭</button>
+      <button class="save" id="drawingSaveBtn">保存信息</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 图片查看器（支持缩放/拖拽） ==================== -->
+<div class="viewer" id="viewer">
+  <button class="close" onclick="closeViewer()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="img-stage" id="viewerStage">
+    <img id="viewerImg" src="">
+  </div>
+  <div class="zoom-bar">
+    <button class="zoom-btn" id="zoomOutBtn" aria-label="缩小">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <span class="zoom-level" id="zoomLevel">100%</span>
+    <button class="zoom-btn" id="zoomInBtn" aria-label="放大">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button class="zoom-btn" id="zoomResetBtn" aria-label="重置">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ==================== 项目弹层（新建/重命名/删除） ==================== -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal-content" style="max-width:400px;">
+    <div class="modal-body">
+      <h3 id="projectModalTitle">新建项目</h3>
+      <div class="settings-field">
+        <label>项目名称</label>
+        <input type="text" id="projectNameInput" placeholder="如：2024XX遗址发掘">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeModal('projectModal')">取消</button>
+      <button class="save" id="projectSaveBtn">创建</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 项目管理弹层（重命名/删除当前项目） ==================== -->
+<div class="modal-overlay" id="projectManageModal">
+  <div class="modal-content" style="max-width:400px;">
+    <div class="modal-body">
+      <h3>管理项目</h3>
+      <div class="settings-field">
+        <label>项目名称</label>
+        <input type="text" id="projectManageNameInput" placeholder="项目名称">
+      </div>
+      <div style="margin-top:16px;">
+        <button id="deleteProjectBtn" style="width:100%; padding:12px; border-radius:14px; background:var(--red-soft); color:#b05a5a; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:6px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          删除此项目
+        </button>
+      </div>
+      <div id="deleteDefaultHint" style="display:none; margin-top:8px; font-size:11px; color:var(--text-muted); text-align:center;">默认项目不可删除</div>
+    </div>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeModal('projectManageModal')">取消</button>
+      <button class="save" id="projectRenameBtn">保存名称</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Toast ==================== -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== 全局状态 ====================
+const LS_KEY = 'archaeo_drawings_archive_v2';
+const IDB_NAME = 'archaeo_drawings_db_v2';
+const IDB_STORE = 'drawings';
+
+let state = {
+  projects: {},
+  currentProject: 'default',
+  settings: { apiKey: '', binId: '' }
+};
+
+let db = null;
+let isSyncing = false;
+let lastSyncTime = 0;
+let currentEditingDrawing = null;
+
+// 器物类型配色（马卡龙色系）
+const TYPE_COLORS = {
+  '陶器': '#E8A87C',
+  '石器': '#B0A090',
+  '青铜器': '#D4A843',
+  '骨角器': '#D8B88A',
+  '铁器': '#8A8A9A',
+  '玉器': '#7EC8B0',
+  '其他': '#C4A8D8'
+};
+const TYPE_EMOJI = {
+  '陶器':'🏺','石器':'🪨','青铜器':'🔔','骨角器':'🦴','铁器':'⚔️','玉器':'💎','其他':'📦'
+};
+
+// ==================== 工具函数 ====================
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ==================== 图片查看器缩放控制 ====================
+let viewerScale = 1;
+let viewerOffsetX = 0;
+let viewerOffsetY = 0;
+let isDragging = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let dragStartOffsetX = 0;
+let dragStartOffsetY = 0;
+
+const VIEWER_MIN_SCALE = 0.5;
+const VIEWER_MAX_SCALE = 8;
+
+function applyViewerTransform() {
+  const img = document.getElementById('viewerImg');
+  img.style.transform = `translate(${viewerOffsetX}px, ${viewerOffsetY}px) scale(${viewerScale})`;
+  document.getElementById('zoomLevel').textContent = Math.round(viewerScale * 100) + '%';
+}
+
+function setViewerScale(newScale, focusX, focusY) {
+  newScale = Math.max(VIEWER_MIN_SCALE, Math.min(VIEWER_MAX_SCALE, newScale));
+  if (focusX !== undefined && focusY !== undefined) {
+    // 以鼠标位置为缩放中心
+    const img = document.getElementById('viewerImg');
+    const rect = img.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = focusX - cx;
+    const dy = focusY - cy;
+    const ratio = newScale / viewerScale;
+    viewerOffsetX = (viewerOffsetX - dx) * ratio + dx;
+    viewerOffsetY = (viewerOffsetY - dy) * ratio + dy;
+  }
+  viewerScale = newScale;
+  applyViewerTransform();
+}
+
+function resetViewer() {
+  viewerScale = 1;
+  viewerOffsetX = 0;
+  viewerOffsetY = 0;
+  applyViewerTransform();
+}
+
+function openViewer(src) {
+  document.getElementById('viewerImg').src = src;
+  document.getElementById('viewer').classList.add('show');
+  resetViewer();
+}
+
+function closeViewer() {
+  document.getElementById('viewer').classList.remove('show');
+  document.getElementById('viewerImg').src = '';
+}
+
+function initViewerEvents() {
+  const stage = document.getElementById('viewerStage');
+  const img = document.getElementById('viewerImg');
+
+  // 滚轮缩放
+  stage.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+    setViewerScale(viewerScale * delta, e.clientX, e.clientY);
+  }, { passive: false });
+
+  // 双击切换放大/重置
+  img.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+    if (viewerScale > 1.5) {
+      resetViewer();
+    } else {
+      setViewerScale(3, e.clientX, e.clientY);
+    }
+  });
+
+  // 拖拽平移（鼠标）
+  stage.addEventListener('mousedown', (e) => {
+    if (viewerScale <= 1) return;
+    isDragging = true;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    dragStartOffsetX = viewerOffsetX;
+    dragStartOffsetY = viewerOffsetY;
+    img.classList.add('dragging');
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    viewerOffsetX = dragStartOffsetX + (e.clientX - dragStartX);
+    viewerOffsetY = dragStartOffsetY + (e.clientY - dragStartY);
+    applyViewerTransform();
+  });
+  window.addEventListener('mouseup', () => {
+    if (isDragging) {
+      isDragging = false;
+      img.classList.remove('dragging');
+    }
+  });
+
+  // 触摸：单指拖拽 + 双指缩放
+  let touchMode = null; // 'pan' | 'pinch'
+  let pinchStartDist = 0;
+  let pinchStartScale = 1;
+  let pinchCenter = { x: 0, y: 0 };
+
+  stage.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+      if (viewerScale <= 1) return;
+      touchMode = 'pan';
+      dragStartX = e.touches[0].clientX;
+      dragStartY = e.touches[0].clientY;
+      dragStartOffsetX = viewerOffsetX;
+      dragStartOffsetY = viewerOffsetY;
+      img.classList.add('dragging');
+    } else if (e.touches.length === 2) {
+      touchMode = 'pinch';
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchStartDist = Math.hypot(dx, dy);
+      pinchStartScale = viewerScale;
+      pinchCenter.x = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      pinchCenter.y = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+    }
+  }, { passive: true });
+
+  stage.addEventListener('touchmove', (e) => {
+    if (touchMode === 'pan' && e.touches.length === 1) {
+      e.preventDefault();
+      viewerOffsetX = dragStartOffsetX + (e.touches[0].clientX - dragStartX);
+      viewerOffsetY = dragStartOffsetY + (e.touches[0].clientY - dragStartY);
+      applyViewerTransform();
+    } else if (touchMode === 'pinch' && e.touches.length === 2) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      const newScale = pinchStartScale * (dist / pinchStartDist);
+      setViewerScale(newScale, pinchCenter.x, pinchCenter.y);
+    }
+  }, { passive: false });
+
+  stage.addEventListener('touchend', () => {
+    touchMode = null;
+    img.classList.remove('dragging');
+  });
+
+  // 缩放按钮
+  document.getElementById('zoomInBtn').onclick = () => setViewerScale(viewerScale * 1.3);
+  document.getElementById('zoomOutBtn').onclick = () => setViewerScale(viewerScale / 1.3);
+  document.getElementById('zoomResetBtn').onclick = resetViewer;
+
+  // 点击空白区域关闭（不包括拖拽）
+  document.getElementById('viewer').onclick = (e) => {
+    if (e.target.id === 'viewer' || e.target.id === 'viewerStage') closeViewer();
+  };
+}
+
+// ==================== IndexedDB ====================
+function initDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = (e) => {
+      const database = e.target.result;
+      if (!database.objectStoreNames.contains(IDB_STORE)) {
+        database.createObjectStore(IDB_STORE, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+    req.onerror = (e) => reject(e.target.error);
+  });
+}
+function dbPut(item) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction([IDB_STORE], 'readwrite');
+    tx.objectStore(IDB_STORE).put(item);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+function dbGet(id) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction([IDB_STORE], 'readonly');
+    const req = tx.objectStore(IDB_STORE).get(id);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+function dbDelete(id) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction([IDB_STORE], 'readwrite');
+    tx.objectStore(IDB_STORE).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+// ==================== 本地存储 ====================
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved.projects) state.projects = saved.projects;
+      if (saved.currentProject) state.currentProject = saved.currentProject;
+      if (saved.settings) state.settings = { ...state.settings, ...saved.settings };
+    }
+  } catch(e) { console.error('加载失败', e); }
+  if (!state.projects.default) {
+    state.projects.default = { name: '默认项目', drawings: [] };
+  }
+  if (!state.projects[state.currentProject]) state.currentProject = 'default';
+}
+function saveState() {
+  try {
+    const toSave = { projects: {}, currentProject: state.currentProject, settings: state.settings };
+    for (const pid in state.projects) {
+      const p = state.projects[pid];
+      toSave.projects[pid] = {
+        name: p.name,
+        drawings: (p.drawings || []).map(d => ({
+          id:d.id, name:d.name, type:d.type, code:d.code, site:d.site,
+          era:d.era, scale:d.scale, note:d.note, createdAt:d.createdAt, projectId:d.projectId
+        }))
+      };
+    }
+    localStorage.setItem(LS_KEY, JSON.stringify(toSave));
+  } catch(e) { console.error('保存失败', e); }
+}
+
+// ==================== 保存状态指示 ====================
+function setConnStatus(status, text) {
+  const el = document.getElementById('connStatus');
+  el.className = 'conn-status ' + status;
+  document.getElementById('connText').textContent = text;
+}
+function updateOnlineStatus() {
+  setConnStatus('connected', '本地已保存');
+  updateLastBackupInfo();
+}
+function showSaving() {
+  setConnStatus('syncing', '保存中...');
+  clearTimeout(window._saveTimer);
+  window._saveTimer = setTimeout(() => setConnStatus('connected', '本地已保存'), 800);
+}
+
+// ==================== 备份管理 ====================
+function updateLastBackupInfo() {
+  const el = document.getElementById('lastBackupInfo');
+  const last = localStorage.getItem('last_backup_time');
+  if (last) {
+    const d = new Date(parseInt(last));
+    const ago = Math.round((Date.now() - d.getTime()) / 60000);
+    const timeStr = d.toLocaleString('zh-CN');
+    if (ago < 60) {
+      el.innerHTML = `✅ 上次备份：${timeStr}（${ago} 分钟前）`;
+      el.style.background = 'var(--green-soft)';
+    } else {
+      el.innerHTML = `⚠️ 上次备份：${timeStr}（${ago} 分钟前）<br><span style="color:#b05a5a;">建议立即备份！</span>`;
+      el.style.background = 'var(--red-soft)';
+    }
+  } else {
+    el.innerHTML = '⚠️ 尚未备份，建议立即备份';
+    el.style.background = 'var(--red-soft)';
+  }
+}
+
+function markBackupDone() {
+  localStorage.setItem('last_backup_time', Date.now().toString());
+  updateLastBackupInfo();
+}
+
+// 元数据导出（不含图片）
+function exportAllData() {
+  const data = {
+    version: 2,
+    exportDate: new Date().toISOString(),
+    projects: {},
+    currentProject: state.currentProject
+  };
+  for (const pid in state.projects) {
+    const p = state.projects[pid];
+    data.projects[pid] = {
+      name: p.name,
+      drawings: (p.drawings || []).map(d => ({
+        id:d.id, name:d.name, type:d.type, code:d.code, site:d.site,
+        era:d.era, scale:d.scale, note:d.note, createdAt:d.createdAt, projectId:d.projectId
+      }))
+    };
+  }
+  downloadJSON(data, '器物绘图档案_元数据');
+  markBackupDone();
+  toast('已导出元数据');
+}
+
+// 完整备份（含图片，从 IndexedDB 读取）
+async function exportFullWithImages() {
+  toast('正在打包图片...');
+  const data = {
+    version: 3,
+    exportDate: new Date().toISOString(),
+    projects: {},
+    currentProject: state.currentProject,
+    images: {} // { drawingId: base64Data }
+  };
+  // 收集所有 drawing ID
+  const allIds = [];
+  for (const pid in state.projects) {
+    const p = state.projects[pid];
+    data.projects[pid] = {
+      name: p.name,
+      drawings: (p.drawings || []).map(d => ({
+        id:d.id, name:d.name, type:d.type, code:d.code, site:d.site,
+        era:d.era, scale:d.scale, note:d.note, createdAt:d.createdAt, projectId:d.projectId
+      }))
+    };
+    (p.drawings || []).forEach(d => allIds.push(d.id));
+  }
+  // 从 IndexedDB 读取所有图片
+  let imgCount = 0;
+  for (const id of allIds) {
+    try {
+      const imgData = await dbGet(id);
+      if (imgData && imgData.data) {
+        data.images[id] = imgData.data;
+        imgCount++;
+      }
+    } catch(e) {}
+  }
+  downloadJSON(data, `器物绘图档案_完整备份(${imgCount}图)`);
+  markBackupDone();
+  toast(`已导出完整备份（${imgCount} 张图片）`);
+}
+
+function downloadJSON(data, prefix) {
+  const blob = new Blob([JSON.stringify(data)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const d = new Date();
+  a.href = url;
+  a.download = `${prefix}_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// 元数据导入（不含图片）
+function importData(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.projects) { toast('文件格式不正确'); return; }
+      if (confirm(`确认导入？将合并 ${Object.keys(data.projects).length} 个项目的数据。`)) {
+        mergeProjectData(data);
+        saveState();
+        renderAll();
+        toast('导入成功');
+      }
+    } catch(err) { toast('导入失败：' + err.message); }
+  };
+  reader.readAsText(file);
+}
+
+// 完整导入（含图片恢复）
+async function importFullBackup(file) {
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.projects) { toast('文件格式不正确'); return; }
+      const imgCount = data.images ? Object.keys(data.images).length : 0;
+      if (!confirm(`确认导入？\n将恢复 ${Object.keys(data.projects).length} 个项目${imgCount > 0 ? '，含 ' + imgCount + ' 张图片' : ''}。`)) return;
+
+      mergeProjectData(data);
+
+      // 恢复图片到 IndexedDB
+      if (data.images) {
+        let restored = 0;
+        for (const [id, imgData] of Object.entries(data.images)) {
+          try {
+            await dbPut({ id, data: imgData, name: 'restored', createdAt: Date.now() });
+            restored++;
+          } catch(e) {}
+        }
+        toast(`导入成功！恢复 ${restored}/${imgCount} 张图片`);
+      } else {
+        toast('导入成功（无图片数据）');
+      }
+      saveState();
+      renderAll();
+    } catch(err) { toast('导入失败：' + err.message); }
+  };
+  reader.readAsText(file);
+}
+
+function mergeProjectData(data) {
+  for (const pid in data.projects) {
+    if (!state.projects[pid]) {
+      state.projects[pid] = { name: data.projects[pid].name, drawings: [] };
+    }
+    state.projects[pid].name = data.projects[pid].name;
+    const localIds = new Set((state.projects[pid].drawings||[]).map(d=>d.id));
+    for (const rd of (data.projects[pid].drawings||[])) {
+      if (!localIds.has(rd.id)) state.projects[pid].drawings.push(rd);
+      else {
+        const idx = state.projects[pid].drawings.findIndex(d=>d.id===rd.id);
+        if (idx>=0) Object.assign(state.projects[pid].drawings[idx], rd);
+      }
+    }
+  }
+  if (data.currentProject && state.projects[data.currentProject]) {
+    state.currentProject = data.currentProject;
+  }
+}
+
+// ==================== 渲染：项目栏 ====================
+function renderProjects() {
+  const bar = document.getElementById('projectsBar');
+  bar.innerHTML = '';
+  for (const pid in state.projects) {
+    const p = state.projects[pid];
+    const chip = document.createElement('button');
+    const isActive = pid === state.currentProject;
+    chip.className = 'project-chip' + (isActive ? ' active' : '');
+    const count = (p.drawings||[]).length;
+    let inner = `<span>${escapeHtml(p.name)}</span>${count ? `<span class="count">${count}</span>` : ''}`;
+    if (isActive) {
+      inner += `<span class="chip-manage" id="chipManageBtn" aria-label="管理项目">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      </span>`;
+    }
+    chip.innerHTML = inner;
+    chip.onclick = (e) => {
+      if (e.target.closest('#chipManageBtn')) {
+        openProjectManage(pid);
+        return;
+      }
+      state.currentProject = pid; saveState(); renderAll();
+    };
+    bar.appendChild(chip);
+  }
+  const addBtn = document.createElement('button');
+  addBtn.className = 'project-chip add';
+  addBtn.innerHTML = '+ 新建项目';
+  addBtn.onclick = () => {
+    document.getElementById('projectNameInput').value = '';
+    openModal('projectModal');
+    setTimeout(() => document.getElementById('projectNameInput').focus(), 100);
+  };
+  bar.appendChild(addBtn);
+  document.getElementById('currentProjectName').textContent = state.projects[state.currentProject]?.name || '';
+}
+
+// ==================== 渲染：统计 ====================
+function renderStats() {
+  const p = state.projects[state.currentProject] || {drawings:[]};
+  const drawings = p.drawings || [];
+  document.getElementById('statDrawings').textContent = drawings.length;
+  document.getElementById('statProjects').textContent = Object.keys(state.projects).length;
+  const types = new Set(drawings.map(d => d.type).filter(Boolean));
+  document.getElementById('statTypes').textContent = types.size;
+
+  // 类型分布
+  const typeCounts = {};
+  drawings.forEach(d => { typeCounts[d.type || '其他'] = (typeCounts[d.type||'其他']||0) + 1; });
+  const maxCount = Math.max(...Object.values(typeCounts), 1);
+  const barsEl = document.getElementById('typeBars');
+  barsEl.innerHTML = '';
+  const sortedTypes = Object.entries(typeCounts).sort((a,b) => b[1]-a[1]);
+  if (sortedTypes.length === 0) {
+    barsEl.innerHTML = '<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:8px;">暂无数据</div>';
+  } else {
+    sortedTypes.forEach(([type, count]) => {
+      const color = TYPE_COLORS[type] || TYPE_COLORS['其他'];
+      const pct = (count / maxCount * 100).toFixed(0);
+      const bar = document.createElement('div');
+      bar.className = 'type-bar';
+      bar.innerHTML = `
+        <span class="name">${TYPE_EMOJI[type]||'📦'} ${escapeHtml(type)}</span>
+        <div class="track"><div class="fill" style="width:${pct}%;background:${color};opacity:0.7;"></div></div>
+        <span class="count">${count}</span>
+      `;
+      barsEl.appendChild(bar);
+    });
+  }
+}
+
+// ==================== 渲染：图纸 ====================
+async function renderDrawings() {
+  const p = state.projects[state.currentProject] || {drawings:[]};
+  const grid = document.getElementById('drawingsGrid');
+  const empty = document.getElementById('drawingsEmpty');
+  const filter = document.getElementById('typeFilter').value;
+  let drawings = p.drawings || [];
+  if (filter) drawings = drawings.filter(d => d.type === filter);
+
+  if (drawings.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.innerHTML = '';
+
+  for (const d of drawings) {
+    const card = document.createElement('div');
+    card.className = 'drawing-card';
+    const imgData = await dbGet(d.id);
+    const imgSrc = imgData && imgData.data ? imgData.data : '';
+    const emoji = TYPE_EMOJI[d.type] || '📦';
+
+    card.innerHTML = `
+      <div class="img-wrap">
+        ${imgSrc ? `<img src="${imgSrc}" loading="lazy">` : `<div class="placeholder">${emoji}</div>`}
+        <span class="type-tag ${escapeHtml(d.type||'其他')}">${escapeHtml(d.type||'未分类')}</span>
+        <button class="del-btn" data-id="${d.id}" aria-label="删除">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+      <div class="info">
+        <div class="name">${escapeHtml(d.name || '未命名')}</div>
+        <div class="sub">${escapeHtml([d.code, d.era].filter(Boolean).join(' · ') || '点击编辑信息')}</div>
+      </div>
+    `;
+
+    card.querySelector('.img-wrap').onclick = (e) => {
+      if (e.target.closest('.del-btn')) return;
+      if (imgSrc) {
+        openViewer(imgSrc);
+      }
+    };
+    card.querySelector('.info').onclick = () => openDrawingEditor(d.id);
+    card.querySelector('.del-btn').onclick = async (e) => {
+      e.stopPropagation();
+      if (confirm('确认删除这张图纸？')) {
+        await dbDelete(d.id);
+        p.drawings = p.drawings.filter(x => x.id !== d.id);
+        saveState();
+        renderAll();
+        toast('已删除');
+      }
+    };
+    grid.appendChild(card);
+  }
+}
+
+function renderAll() {
+  renderProjects();
+  renderStats();
+  renderDrawings();
+}
+
+// ==================== 图纸操作 ====================
+async function handleFileUpload(files) {
+  const p = state.projects[state.currentProject];
+  let count = 0;
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) continue;
+    const compressed = await compressImage(file, 1600, 0.85);
+    const drawingId = uid();
+    await dbPut({ id: drawingId, data: compressed, name: file.name, createdAt: Date.now() });
+    p.drawings.push({
+      id: drawingId,
+      name: file.name.replace(/\.[^.]+$/, ''),
+      type: '其他', code: '', site: '', era: '', scale: '', note: '',
+      createdAt: new Date().toISOString(),
+      projectId: state.currentProject
+    });
+    count++;
+  }
+  if (count) {
+    saveState();
+    renderAll();
+    toast(`已上传 ${count} 张图纸`);
+    showSaving();
+  }
+}
+
+function compressImage(file, maxSize, quality) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxSize || height > maxSize) {
+          if (width > height) { height = Math.round(height * maxSize / width); width = maxSize; }
+          else { width = Math.round(width * maxSize / height); height = maxSize; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        if (file.type === 'image/png') resolve(canvas.toDataURL('image/png'));
+        else resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function openDrawingEditor(id) {
+  const p = state.projects[state.currentProject];
+  const d = p.drawings.find(x => x.id === id);
+  if (!d) return;
+  currentEditingDrawing = id;
+  document.getElementById('objName').value = d.name || '';
+  document.getElementById('objType').value = d.type || '其他';
+  document.getElementById('objCode').value = d.code || '';
+  document.getElementById('objSite').value = d.site || '';
+  document.getElementById('objEra').value = d.era || '';
+  document.getElementById('objScale').value = d.scale || '';
+  document.getElementById('objNote').value = d.note || '';
+  dbGet(id).then(imgData => {
+    document.getElementById('modalImg').src = imgData && imgData.data ? imgData.data : '';
+  });
+  openModal('drawingModal');
+}
+
+function saveDrawingInfo() {
+  if (!currentEditingDrawing) return;
+  const p = state.projects[state.currentProject];
+  const d = p.drawings.find(x => x.id === currentEditingDrawing);
+  if (!d) return;
+  d.name = document.getElementById('objName').value.trim();
+  d.type = document.getElementById('objType').value;
+  d.code = document.getElementById('objCode').value.trim();
+  d.site = document.getElementById('objSite').value.trim();
+  d.era = document.getElementById('objEra').value.trim();
+  d.scale = document.getElementById('objScale').value.trim();
+  d.note = document.getElementById('objNote').value.trim();
+  saveState();
+  renderAll();
+  closeModal('drawingModal');
+  toast('已保存器物信息');
+  showSaving();
+}
+
+// ==================== 更换图纸照片 ====================
+async function replaceDrawingImage(file) {
+  if (!currentEditingDrawing) return;
+  if (!file || !file.type.startsWith('image/')) {
+    toast('请选择图片文件');
+    return;
+  }
+  try {
+    const compressed = await compressImage(file, 1600, 0.85);
+    await dbPut({ id: currentEditingDrawing, data: compressed, name: file.name, createdAt: Date.now() });
+    document.getElementById('modalImg').src = compressed;
+    renderDrawings();
+    toast('照片已更换');
+    showSaving();
+  } catch(err) {
+    toast('更换失败：' + err.message);
+  }
+}
+
+// ==================== 项目操作 ====================
+function createProject(name) {
+  const id = 'p_' + uid();
+  state.projects[id] = { name, drawings: [] };
+  state.currentProject = id;
+  saveState();
+  renderAll();
+  toast('已创建项目：' + name);
+  showSaving();
+}
+
+// 当前正在管理的项目 ID
+let managingProjectId = null;
+
+function openProjectManage(pid) {
+  managingProjectId = pid;
+  const p = state.projects[pid];
+  if (!p) return;
+  document.getElementById('projectManageNameInput').value = p.name;
+  const isDefault = pid === 'default';
+  document.getElementById('deleteProjectBtn').style.display = isDefault ? 'none' : 'flex';
+  document.getElementById('deleteDefaultHint').style.display = isDefault ? 'block' : 'none';
+  openModal('projectManageModal');
+  setTimeout(() => {
+    const inp = document.getElementById('projectManageNameInput');
+    inp.focus();
+    inp.select();
+  }, 100);
+}
+
+function renameProject() {
+  if (!managingProjectId) return;
+  const newName = document.getElementById('projectManageNameInput').value.trim();
+  if (!newName) { toast('项目名称不能为空'); return; }
+  const p = state.projects[managingProjectId];
+  if (!p) return;
+  const oldName = p.name;
+  p.name = newName;
+  saveState();
+  renderAll();
+  closeModal('projectManageModal');
+  toast('已重命名：' + oldName + ' → ' + newName);
+  showSaving();
+}
+
+async function deleteProject() {
+  if (!managingProjectId || managingProjectId === 'default') return;
+  const p = state.projects[managingProjectId];
+  if (!p) return;
+  const drawingCount = (p.drawings || []).length;
+  let confirmMsg = `确认删除项目「${p.name}」？`;
+  if (drawingCount > 0) {
+    confirmMsg += `\n该项目包含 ${drawingCount} 张图纸，删除后无法恢复！`;
+  }
+  if (!confirm(confirmMsg)) return;
+
+  // 删除该项目下所有图片的 IndexedDB 记录
+  for (const d of (p.drawings || [])) {
+    try { await dbDelete(d.id); } catch(e) {}
+  }
+  delete state.projects[managingProjectId];
+  if (state.currentProject === managingProjectId) {
+    state.currentProject = 'default';
+  }
+  managingProjectId = null;
+  saveState();
+  renderAll();
+  closeModal('projectManageModal');
+  toast('已删除项目');
+  showSaving();
+}
+
+// ==================== 导出 ====================
+function exportData() {
+  const p = state.projects[state.currentProject];
+  const data = {
+    project: p.name,
+    exportDate: new Date().toISOString(),
+    drawings: p.drawings.map(d => ({
+      name:d.name, type:d.type, code:d.code, site:d.site,
+      era:d.era, scale:d.scale, note:d.note, createdAt:d.createdAt
+    }))
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${p.name}_图纸档案.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('已导出项目档案');
+}
+
+// ==================== 事件绑定 ====================
+function bindEvents() {
+  document.getElementById('uploadBtn').onclick = () => document.getElementById('fileInput').click();
+  document.getElementById('fileInput').onchange = (e) => {
+    if (e.target.files.length) handleFileUpload(e.target.files);
+    e.target.value = '';
+  };
+  document.getElementById('typeFilter').onchange = () => renderDrawings();
+
+  document.getElementById('exportBtn').onclick = exportData;
+  document.getElementById('settingsBtn').onclick = () => { updateLastBackupInfo(); openModal('settingsModal'); };
+  document.getElementById('exportFullBtn').onclick = exportAllData;
+  document.getElementById('exportFullWithImagesBtn').onclick = exportFullWithImages;
+  document.getElementById('importBtn').onclick = () => document.getElementById('importFileInput').click();
+  document.getElementById('importFullBtn').onclick = () => document.getElementById('importFullFileInput').click();
+  document.getElementById('importFileInput').onchange = (e) => {
+    if (e.target.files.length) importData(e.target.files[0]);
+    e.target.value = '';
+  };
+  document.getElementById('importFullFileInput').onchange = (e) => {
+    if (e.target.files.length) importFullBackup(e.target.files[0]);
+    e.target.value = '';
+  };
+
+  document.getElementById('drawingSaveBtn').onclick = saveDrawingInfo;
+  document.getElementById('replaceImgBtn').onclick = () => document.getElementById('replaceFileInput').click();
+  document.getElementById('replaceFileInput').onchange = (e) => {
+    if (e.target.files.length) replaceDrawingImage(e.target.files[0]);
+    e.target.value = '';
+  };
+  document.getElementById('projectSaveBtn').onclick = () => {
+    const name = document.getElementById('projectNameInput').value.trim();
+    if (!name) return;
+    createProject(name);
+    closeModal('projectModal');
+  };
+  document.getElementById('projectRenameBtn').onclick = renameProject;
+  document.getElementById('deleteProjectBtn').onclick = deleteProject;
+
+  // 项目管理弹层中按回车保存
+  document.getElementById('projectManageNameInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') renameProject();
+  });
+
+  window.addEventListener('online', updateOnlineStatus);
+  window.addEventListener('offline', () => updateOnlineStatus());
+
+  document.querySelectorAll('.modal-overlay').forEach(el => {
+    el.addEventListener('click', (e) => { if (e.target === el) el.classList.remove('show'); });
+  });
+  initViewerEvents();
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
+      closeViewer();
+    }
+  });
+}
+
+// ==================== 初始化 ====================
+async function init() {
+  loadState();
+  await initDB();
+  bindEvents();
+  renderAll();
+  updateOnlineStatus();
+}
+init();
+</script>
+</body>
+</html>
