@@ -268,6 +268,7 @@ img { display:block; max-width:100%; }
 .drawing-card .type-tag.骨角器 { color: #c8a878; }
 .drawing-card .type-tag.铁器 { color: #6a6a7a; }
 .drawing-card .type-tag.玉器 { color: #5a9a8a; }
+.drawing-card .type-tag.瓷器 { color: #5a8aba; }
 .drawing-card .type-tag.其他 { color: #8a7a9a; }
 .drawing-card .info { padding:10px 12px; }
 .drawing-card .name {
@@ -583,6 +584,7 @@ img { display:block; max-width:100%; }
       <option value="骨角器">🦴 骨角器</option>
       <option value="铁器">⚔️ 铁器</option>
       <option value="玉器">💎 玉器</option>
+      <option value="瓷器">🏺 瓷器</option>
       <option value="其他">📦 其他</option>
     </select>
     <button class="upload-btn" id="uploadBtn">
@@ -688,6 +690,7 @@ img { display:block; max-width:100%; }
           <option value="骨角器">🦴 骨角器</option>
           <option value="铁器">⚔️ 铁器</option>
           <option value="玉器">💎 玉器</option>
+          <option value="瓷器">🏺 瓷器</option>
           <option value="其他">📦 其他</option>
         </select>
       </div>
@@ -810,10 +813,11 @@ const TYPE_COLORS = {
   '骨角器': '#D8B88A',
   '铁器': '#8A8A9A',
   '玉器': '#7EC8B0',
+  '瓷器': '#6AAAC8',
   '其他': '#C4A8D8'
 };
 const TYPE_EMOJI = {
-  '陶器':'🏺','石器':'🪨','青铜器':'🔔','骨角器':'🦴','铁器':'⚔️','玉器':'💎','其他':'📦'
+  '陶器':'🏺','石器':'🪨','青铜器':'🔔','骨角器':'🦴','铁器':'⚔️','玉器':'💎','瓷器':'🏺','其他':'📦'
 };
 
 // ==================== 工具函数 ====================
